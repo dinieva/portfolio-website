@@ -19,10 +19,10 @@ export const usePortfolioStore = defineStore('portfolio', () => {
         },
         {
             title: 'Книжный клуб',
-            descr: 'Регистрация, добавление книг в индивидуальные списки, в избранное, возможность предложить книгу для чтения, возможность оставлять отзыв, комментарии и оценку книге.',
-            technology: 'Vue, Firebase Api',
+            descr: 'Масштабируемое SPA-приложение для автоматизации и управления книжным клубом (управление афишей, расписание встреч, интерактивная фотогалерея, архивы рецензий/цитат и ролевую модель (Гость, Пользователь, Активный участник, Администратор)).',
+            technology: 'Angular 20, Angular Signals, Nx Monorepo, TypeScript, Node.js (MJS), Firebase (Authentication, Realtime Database & Security Rules), Vercel Blob Storage, Google Books API, pnpm.',
             link: 'https://bookclub22-29689.web.app/',
-            imgPath: '/portfolio-website/assets/projects-img/books.jpg',
+            imgPath: '/portfolio-website/assets/projects-img/books.png',
         },
         {
             title: 'Learning Management System (LMS)',
