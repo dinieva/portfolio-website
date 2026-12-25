@@ -33,7 +33,7 @@ const enter = (el: any) => {
     @enter="enter"
     name="list"
     tag="div"
-    class="min-h-max flex items-stretch justify-between flex-wrap gap-5 p-10"
+    class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 p-10 items-stretch"
   >
     <PortfolioItemComponent
       v-for="(item, i) in portfolioStore.portfolioItems"

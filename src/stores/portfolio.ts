@@ -1,13 +1,12 @@
 import { defineStore } from 'pinia';
-
+interface PortfolioItem {
+    title: string;
+    descr: string;
+    technology: string;
+    link: string;
+    imgPath: string;
+}
 export const usePortfolioStore = defineStore('portfolio', () => {
-    interface PortfolioItem {
-        title: string;
-        descr: string;
-        technology: string;
-        link: string;
-        imgPath: string;
-    }
     const portfolioItems: Array<PortfolioItem> = [
         {
             title: 'Сайт для сбора средств трем мушкетерам',
@@ -19,14 +18,14 @@ export const usePortfolioStore = defineStore('portfolio', () => {
         },
         {
             title: 'Книжный клуб',
-            descr: 'Масштабируемое SPA-приложение для автоматизации и управления книжным клубом (управление афишей, расписание встреч, интерактивная фотогалерея, архивы рецензий/цитат и ролевую модель (Гость, Пользователь, Активный участник, Администратор)).',
+            descr: 'Масштабируемое SPA-приложение для автоматизации и управления книжным клубом (афиша, расписание встреч, фотогалерея, архивы рецензий/цитат и ролевая модель (Гость, Пользователь, Активный участник, Администратор)).',
             technology: 'Angular 20, Angular Signals, Nx Monorepo, TypeScript, Node.js (MJS), Firebase (Authentication, Realtime Database & Security Rules), Vercel Blob Storage, Google Books API, pnpm.',
             link: 'https://bookclub22-29689.web.app/',
             imgPath: '/portfolio-website/assets/projects-img/books.png',
         },
         {
-            title: 'Learning Management System (LMS)',
-            descr: 'Платформа для онлайн обучения со списком курсов,c возможностью студентам отправлять, а преподавателям оценивать домашниюю работу',
+            title: 'Learning Management System',
+            descr: 'Платформа для онлайн обучения со списком курсов, c возможностью студентам отправлять, а преподавателям оценивать домашниюю работу',
             technology: 'Angular, Typescript, Firebase Api',
             link: 'https://lms-tech-14189.web.app/',
             imgPath: '/portfolio-website/assets/projects-img/lms.webp',
@@ -40,7 +39,7 @@ export const usePortfolioStore = defineStore('portfolio', () => {
         },
         {
             title: 'Todo List',
-            descr: ' Cписок задач по дням. Можно создавать задачу,выбирая приоритет по важности, отмечать выполнение, фильтровать список задач по дате, по активным задачам или выполненным',
+            descr: ' Cписок задач по дням. Можно создавать задачу, выбирая приоритет по важности, отмечать выполнение, фильтровать список задач по дате, по активным задачам или выполненным',
             technology: 'Vue, Typescript',
             link: 'https://dinieva.github.io/dailyToDo/',
             imgPath: '/portfolio-website/assets/projects-img/dailyToDo.webp',
