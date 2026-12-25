@@ -65,7 +65,7 @@
         @click="isExpanded = !isExpanded"
         class="mt-1.5 text-xs font-medium text-white/80 hover:text-white cursor-pointer"
       >
-        {{ isExpanded ? 'Свернуть ▲' : 'Подробнее ▾' }}
+        {{ isExpanded ? 'Свернуть ▴' : 'Подробнее ▾' }}
       </button>
     </div>
 
