@@ -1,7 +1,7 @@
 <script setup lang="ts">
   import { RouterLink } from 'vue-router';
   const portfolioAnchor = '/cases';
-  const githubUrl = 'http://github.com/dinieva';
+  const githubUrl = 'https://github.com/dinieva';
   const telegramUrl = 'https://t.me/no_idea_tbh';
 </script>
 
@@ -13,8 +13,10 @@
       <div class="flex flex-col items-center lg:items-start text-center lg:text-left animate-down">
         <p class="text-[18px] text-gray-300 font-normal mb-2">Привет! Меня зовут</p>
         <h1 class="text-3xl sm:text-[44px] leading-tight font-bold text-white mb-[16px]">Резеда Диниева</h1>
-        <div class="inline-flex items-center px-4 py-1.5 rounded-full text-sm sm:text-base font-medium text-indigo-200 border border-indigo-400/30 bg-transparent mb-[36px]">
-          Frontend-разработчик (Angular / TypeScript)
+        <div class=" inline-flex items-center px-4 py-1.5 rounded-full text-sm sm:text-base font-medium text-indigo-200 border border-indigo-400/30 bg-transparent mb-[36px]">
+          <span class="typewriter-text">
+            Frontend-разработчик (Angular / TypeScript)
+          </span>
         </div>
 
           <!-- Ряд кнопок -->
@@ -66,3 +68,34 @@
     </div>
   </div>
 </template>
+
+<style scoped>
+  .typewriter-text {
+    display: inline-block;
+    overflow: hidden;
+    white-space: nowrap;
+    border-right: 2px solid #e879f9;
+    max-width: 0;
+    animation:
+      typing 2.2s steps(43, end) forwards,
+      blink 0.75s step-end infinite;
+  }
+
+  @keyframes typing {
+    from {
+      max-width: 0;
+    }
+    to {
+      max-width: 100%;
+    }
+  }
+
+  @keyframes blink {
+    0%, 100% {
+      border-color: transparent;
+    }
+    50% {
+      border-color: #e879f9;
+    }
+  }
+</style>

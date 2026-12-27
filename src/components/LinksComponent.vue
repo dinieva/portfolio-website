@@ -65,7 +65,7 @@
       </svg>
     </a>
     <a
-      href="http://github.com/dinieva"
+      href="https://github.com/dinieva"
       target="_blank"
       class="flex border rounded-full p-2 border-fuchsia-500 hover:bg-fuchsia-600 hover:shadow-lg hover:shadow-fuchsia-500"
     >
