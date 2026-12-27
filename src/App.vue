@@ -12,7 +12,7 @@ import NavComponent from "./components/NavComponent.vue";
 
 <template>
   <div
-    class="flex flex-col justify-between min-h-screen max-w-screen-xl items-center p-4 overflow-hidden"
+    class="mx-auto flex flex-col justify-between min-h-screen max-w-screen-xl items-center p-4 overflow-hidden"
   >
     <header class="flex flex-row justify-start w-[100%]">
       <div class="flex-1 w-64"><LogoComponent /></div>
@@ -21,19 +21,19 @@ import NavComponent from "./components/NavComponent.vue";
     </header>
 
     <nav
-      class="nav-items fixed flex flex-col right-0 items-center justify-center min-h-screen z-50"
+      class="nav-items pointer-events-none fixed flex flex-col right-3 items-center justify-center min-h-screen z-50"
     >
-      <nav-component path="/">
-        <template #icon> <IconHome /> </template
-      ></nav-component>
+      <nav-component path="/" label="Главная">
+        <template #icon> <IconHome /></template>
+      </nav-component>
 
-      <nav-component path="/about"
-        ><template #icon><IconPerson /></template
-      ></nav-component>
+      <nav-component path="/about" label="Обо мне">
+        <template #icon><IconPerson /></template>
+      </nav-component>
 
-      <nav-component path="/cases"
-        ><template #icon><IconCases /></template
-      ></nav-component>
+      <nav-component path="/cases" label="Портфолио">
+        <template #icon><IconCases /></template>
+      </nav-component>
     </nav>
 
     <router-view v-slot="{ Component, route }">
@@ -51,23 +51,6 @@ import NavComponent from "./components/NavComponent.vue";
 </template>
 
 <style scoped>
-nav a.router-link-exact-active {
-  color: var(--color-text);
-}
-
-nav a.router-link-exact-active:hover {
-  background-color: transparent;
-}
-
-nav a {
-  display: inline-block;
-  padding: 0 1rem;
-  border-left: 1px solid var(--color-border);
-}
-
-nav a:first-of-type {
-  border: 0;
-}
 
 .fade-enter-active,
 .fade-leave-active {

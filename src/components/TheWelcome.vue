@@ -60,7 +60,7 @@
           />
           <img
             src="../assets/photo-1.jpg"
-            alt="Картинка с размерами"
+            alt="Фото"
             class="object-cover shadow-3xl rounded-full absolute top-0 right-2 h-[100%] w-[100%] animate-up delay-1000"
           />
         </picture>
