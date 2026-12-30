@@ -1,283 +1,267 @@
 <script setup lang="ts">
-import { ref } from "vue";
-import type { Ref } from "vue";
-import { vIntersectionObserver } from "@vueuse/components";
-import ModalCertificates from "../components/ModalCertificates.vue";
-import ContactComponent from "../components/ContactComponent.vue";
-import { useSkillsIconsStore } from "../stores/skills";
+import { computed } from 'vue';
+import { useSkillsIconsStore } from '../stores/skills';
 
-const skillsIcons = useSkillsIconsStore();
-const certificateUrl = ref<string>("");
-const openModal: Ref<boolean> = ref(false);
-const showCertificates = (path: string, param: boolean) => {
-  certificateUrl.value = path;
-  toggleModal(param);
+const skillsStore = useSkillsIconsStore();
+
+const telegramUrl = 'https://t.me/no_idea_tbh';
+const resumePdfUrl = `${import.meta.env.BASE_URL}Rezeda_Dinieva_CV.pdf`;
+
+// Сопоставление названия чипсов с title из stores/skills.ts
+const iconAliasMap: Record<string, string> = {
+  'Angular (16–22)': 'Angular',
+  'TypeScript': 'TypeScript',
+  'JavaScript (ES6+)': 'JS',
+  'HTML5': 'HTML 5',
+  'CSS3 / SCSS': 'CSS 3',
+  'Vue 3.js': 'Vue.js',
+  'Pinia': 'Pinia',
+  'Git': 'Git',
+  'RxJS': 'RxJS',
+  'Nx Monorepo': 'Nx',
+  'Transloco': 'Transloco',
+  'Figma': 'Figma',
+  'Firebase': 'Firebase',
 };
-const toggleModal = (param: boolean) => (openModal.value = param);
 
-const root = ref(null);
-const rootOne = ref(null);
-const rootCertificates = ref(null);
-const isVisible = ref(false);
-const rootForm = ref(null);
+const iconsMap = computed(() => {
+  return new Map(skillsStore.skillsIcons.map((item) => [item.title, item.icon]));
+});
 
-function onIntersectionObserver([
-  { isIntersecting },
-]: IntersectionObserverEntry[]) {
-  isVisible.value = isIntersecting;
+const getSkillIcon = (skillTitle: string): string | undefined => {
+  const storeTitle = iconAliasMap[skillTitle] || skillTitle;
+  return iconsMap.value.get(storeTitle);
+};
 
-  if (isVisible.value && rootOne) {
-    for (let i = 0; i < rootOne.value.childNodes.length; i++) {
-      rootOne.value.childNodes[i].classList.add("animate");
-    }
-  }
-  if (isVisible.value && root) {
-    for (let i = 0; i < root.value.childNodes.length; i++) {
-      root.value.childNodes[i].classList.add("animate");
-    }
-  }
-}
-function onIntersectionObserver2([
-  { isIntersecting },
-]: IntersectionObserverEntry[]) {
-  isVisible.value = isIntersecting;
-  if (isIntersecting) {
-    for (let i = 0; i < rootCertificates.value.childNodes.length; i++) {
-      rootCertificates.value.childNodes[i].classList.add("square");
-    }
-  }
-}
-function onIntersectionObserver3([
-  { isIntersecting },
-]: IntersectionObserverEntry[]) {
-  isVisible.value = isIntersecting;
-  if (isIntersecting) {
-    rootForm.value.classList.add("animate-form");
-  }
-}
+const directions = [
+  {
+    number: '01',
+    title: 'Архитектура и масштабируемость',
+    description:
+      'Проектирую изолированные бизнес-домены в монорепозиториях Nx с разделением на слои (feature, data-access, ui). Устраняю циклические зависимости, выстраиваю строгую типизацию и понятные контракты взаимодействия с API.',
+  },
+  {
+    number: '02',
+    title: 'UI-kit и производительность',
+    description:
+      'Создаю переиспользуемые компоненты на базе @angular/cdk и Angular Material. Оптимизирую рендеринг за счёт ChangeDetectionStrategy.OnPush, Angular Signals, @defer и эффективных структур данных (Map, Set), предотвращая лишние перерисовки и утечки памяти.',
+  },
+  {
+    number: '03',
+    title: 'Качество кода и интеграции',
+    description:
+      'Покрываю бизнес-логику, реактивные потоки и компоненты юнит-тестами на Vitest, настраиваю проверки в CI/CD. Имею опыт внедрения мультиязычности (Transloco), транзакционной работы с БД (Firebase RTDB) и интеграции AI API в веб-интерфейсы.',
+  },
+];
+
+const skillGroups = [
+  {
+    category: 'Core & Frontend',
+    items: ['Angular (16–22)', 'TypeScript', 'JavaScript (ES6+)', 'HTML5', 'CSS3 / SCSS', 'Vue 3.js'],
+  },
+  {
+    category: 'State & Reactivity',
+    items: ['Angular Signals', 'rxResource', 'RxJS', 'Pinia'],
+  },
+  {
+    category: 'Архитектура и UI',
+    items: ['Nx Monorepo', 'DDD', '@angular/cdk', 'Angular Material', 'Transloco'],
+  },
+  {
+    category: 'Тестирование, инструменты и AI',
+    items: [
+      'Vitest',
+      'Unit-тестирование',
+      'Git',
+      'GitLab CI/CD',
+      'Firebase',
+      'REST API',
+      'Figma',
+      'Cursor / AI-инструменты',
+      'Google AI API',
+    ],
+  },
+];
 </script>
 
-
 <template>
-  <ModalCertificates
-    :modalContent="certificateUrl"
-    :open="openModal"
-    @closeModal="toggleModal"
-  />
+  <section class="about-page w-full max-w-5xl mx-auto py-8 sm:py-12 px-4 sm:px-8 pr-16 sm:pr-20 text-left">
+    <!-- 1. Вводный блок "Обо мне" -->
+    <div class="about-intro mb-12 sm:mb-16">
+      <div class="inline-flex 
+                    items-center
+                    px-4
+                    py-1.5
+                    rounded-full
+                    text-xs
+                    sm:text-sm
+                    font-medium
+                    text-indigo-200
+                    border
+                    border-indigo-400/40
+                    bg-special1/50
+                    mb-8">
+            Middle Frontend Developer
+      </div>
 
-  <div
-    class="flex flex-col justify-center items-center gap-10 my-8 xs:gap-0"
-    v-if="!openModal"
-  >
-    <h1
-      class="text-3xl font-bold text-center border-b pb-4 mt-10 animate-show duration-700"
-    >
-      Обо мне
-    </h1>
-    <div
-      class="flex flex-col justify-center gap-5 items-center w-2/3 py-9"
-      ref="root"
-      v-intersection-observer="[onIntersectionObserver, { root }]"
-    >
-      <p
-        class="observe-right text-left text-xl leading-loose sm:text-justify smPhone:text-center"
-      >
-        Мне нравится создавать привлекательные внешне и удобные для
-        пользователей интерфейсы веб-сайтов и приложений. Я стремлюсь к
-        написанию чистого кода с понятной и удобной структурой сайта .
-      </p>
+      <h1 class="text-3xl sm:text-4xl font-bold text-gray-100 leading-tight mb-6 mt-1">Обо мне</h1>
+
+      <div class="space-y-4 text-gray-300 text-base sm:text-lg leading-relaxed max-w-4xl">
+        <p>Frontend-разработчик с опытом коммерческой и проектной разработки. Специализируюсь на создании и развитии масштабируемых SPA-приложений на Angular и TypeScript.</p>
+        <p>Проектирую модульную архитектуру в монорепозиториях (Nx, DDD), разрабатываю переиспользуемые библиотеки компонентов (UI-kit), 
+            перевожу легаси-код на современный реактивный стек (Angular Signals, RxJS) и оптимизирую производительность интерфейсов. 
+        </p>
+      </div>
     </div>
 
-    <div
-      class="flex flex-col justify-center gap-5 items-center w-2/3 py-9"
-      ref="rootOne"
-      v-intersection-observer="[onIntersectionObserver, { root }]"
-    >
-      <h3 class="observe-left text-3xl font-bold mt-2 text-center">
-        Мой путь в веб-разработке
-      </h3>
+    <!-- 2. Ключевые направления работы -->
+    <div class="mb-12 sm:mb-16">
+      <h2 class="text-xl sm:text-2xl font-bold text-gray-100 mb-6">Ключевые направления работы</h2>
 
-      <p
-        class="observe-left text-left text-xl leading-loose sm:text-justify smPhone:text-center"
-      >
-        C фронтенд разработкой я познакомилась в 2021 году. С тех пор приходится
-        много учиться, следить за трендами и уметь перестраиваться. Я испытываю
-        огромную радость, когда я узнаю что-то новое, осваиваю инструменты,
-        технологии и применяю их в разработке,. Мой путь обучения лежит через
-        самообразование, онлайн-курсы, онлайн-интенсивы.
-      </p>
+      <div class="about-directions grid grid-cols-1 lg:grid-cols-3 gap-6 items-stretch">
+        <article v-for="item in directions" :key="item.number" class="flex 
+                                                                        flex-col 
+                                                                        p-6 
+                                                                        rounded-2xl 
+                                                                        bg-special1/60 
+                                                                        border 
+                                                                        border-indigo-400/20 
+                                                                        shadow-lg 
+                                                                        transition-all 
+                                                                        duration-200 
+                                                                        hover:bg-special1 
+                                                                        hover:border-fuchsia-500/40 
+                                                                        hover:-translate-y-1">
+            <span class="text-xs font-mono font-semibold text-fuchsia-400 mb-3">{{ item.number }}</span>
+            <h3 class="text-lg font-bold text-gray-100 mb-3 leading-snug">{{ item.title }}</h3>
+            <p class="text-sm text-gray-300 leading-relaxed">{{ item.description }}</p>
+        </article>
+      </div>
     </div>
-    <div class="flex flex-col justify-center gap-5 transition">
-      <div class="flex1 grid gap-5 grid-cols-1 lg:grid-cols-2">
-        <div
-          class="flex flex-col gap-5 p-10 border-transparent w-[100%] lg:col-span-2"
-        >
-          <div
-            class="grid lg:grid-cols-3 lg:gap-5 place-items-center grid-cols-1 gap-5 xs:gap-10"
-            ref="rootCertificates"
-            v-intersection-observer="[onIntersectionObserver2, { root }]"
-          >
-            <img
-              src="/assets/certificates/glo.png"
-              alt="certificates-glo"
-              class="certificate-item max-w-44 max-h-48 cursor-pointer justify-self-center rotate-90 xs:rotate-0 transition ease-in-out duration-700 delay-150 hover:-translate-y-1 hover:scale-110"
-              @click="
-                showCertificates(
-                  '/portfolio-website/assets/certificates/glo.png',
-                  true
-                )
-              "
-            />
-            <img
-              src="/assets/certificates/itlogia.jpg"
-              alt="itlogia"
-              class="certificate-item max-w-44 max-h-48 cursor-pointer self-auto justify-self-center transition ease-in-out duration-700 delay-150 hover:-translate-y-1 hover:scale-110"
-              @click="
-                showCertificates(
-                  '/portfolio-website/assets/certificates/itlogia.jpg',
-                  true
-                )
-              "
-            />
-            <img
-              src="/assets/certificates/sololearn.jpg"
-              alt="sololearn"
-              class="certificate-item max-w-44 max-h-48 cursor-pointe justify-self-center transition ease-in-out duration-700 delay-150 hover:-translate-y-1 hover:scale-110"
-              @click="
-                showCertificates(
-                  '/portfolio-website/assets/certificates/sololearn.jpg',
-                  true
-                )
-              "
-            />
-            <img
-              src="/assets/certificates/fintech.webp"
-              alt="intech"
-              class="certificate-item max-w-44 max-h-48 cursor-pointe justify-self-center transition ease-in-out duration-700 delay-150 hover:-translate-y-1 hover:scale-110"
-              @click="
-                showCertificates(
-                  '/portfolio-website/assets/certificates/fintech.webp',
-                  true
-                )
-              "
-            />
-          </div>
-        </div>
-        <div
-          class="flex flex-col justify-center gap-5 p-10 lg:border-r-4 lg:border-blue-400 py-6"
-        >
-          <h3 class="text-3xl font-bold text-center">Моя деятельность</h3>
-          <p class="text-center">Практикую веб-разработку на пет проектах.</p>
-          <button
-            class="outline outline-2 animate-pulse outline-offset-2 p-2 outline-indigo-800 rounded-lg bg-fuchsia-400"
-          >
-            <router-link to="/cases">Портфолио</router-link>
-          </button>
-        </div>
-        <div class="flex flex-col gap-5 p-10 py-6">
-          <h3 class="text-3xl font-bold text-center">Образование</h3>
-          <div class="text-center">
-            <p>2015г</p>
-            <p>Казанский (Приволжский) федеральный университет, Казань</p>
-            <p>Мировая Экономика, ВЭД</p>
+
+    <!-- 3. Технологический стек -->
+    <div class="mb-14 sm:mb-16">
+      <h2 class="text-xl sm:text-2xl font-bold text-gray-100 mb-8">Технологический стек</h2>
+
+      <div class="flex flex-col gap-6">
+        <div v-for="group in skillGroups" :key="group.category" class="about-skills 
+                                                                        flex 
+                                                                        flex-col
+                                                                        md:flex-row
+                                                                        md:items-center
+                                                                        gap-3
+                                                                        md:gap-6
+                                                                        pb-8
+                                                                        border-b 
+                                                                        border-indigo-400/20 
+                                                                        last:border-b-0 
+                                                                        last:pb-0
+                                                                        mb-2
+                                                                        skill-row">
+          <span class="text-sm font-semibold text-indigo-200 md:w-64 shrink-0">{{ group.category }}</span>
+
+          <div class="flex flex-wrap gap-3">
+                <span v-for="skill in group.items" :key="skill" class="inline-flex 
+                                                                    items-center 
+                                                                    gap-2 
+                                                                    rounded-full 
+                                                                    bg-special1/60 
+                                                                    border 
+                                                                    border-indigo-400/25 
+                                                                    px-4 
+                                                                    py-1 
+                                                                    text-xs 
+                                                                    sm:text-sm 
+                                                                    text-gray-200 
+                                                                    transition-colors 
+                                                                    hover:border-fuchsia-400/50 
+                                                                    hover:bg-special1">
+                    <img v-if="getSkillIcon(skill)" :src="getSkillIcon(skill)" :alt="skill" class="w-4 h-4 object-contain shrink-0"/>
+                    <span>{{ skill }}</span>
+                </span>
           </div>
         </div>
       </div>
     </div>
-    <div class="flex flex-col justify-center gap-5 items-center w-screen py-9">
-      <h1 class="text-3xl font-bold text-center lg:my-10 observe">Навыки</h1>
-      <div
-        class="flex space-x-16 overflow-hidden group items-wrap max-w-5xl scroll-pl-6 snap-x relative w-[100%] lg:p-8 p-4 square"
-      >
-        <div
-          class="flex flex-row lg:gap-5 gap-2 animate-ticker-scroll space-x-16 group-hover:paused"
-        >
-          <div
-            class="w-24 h-24 max-w-none p-5 bg-special flex flex-col items-center justify-center grow-0 shrink-0 basis-auto rounded-md hover:scale-105 hover:shadow-2xl"
-            v-for="(icon, idx) in skillsIcons.skillsIcons"
-            :key="idx"
-          >
-            <img class="object-contain" :src="icon.icon" :alt="icon.title" />
-            <p class="mt-2">{{ icon.title }}</p>
-          </div>
+
+    <!-- 4. Блок "призыв к действию" -->
+    <div class="p-6 
+            sm:p-8 
+            rounded-2xl 
+            bg-special1/70 
+            border 
+            border-indigo-400/25 
+            shadow-lg 
+            flex 
+            flex-col 
+            lg:flex-row 
+            lg:items-center 
+            justify-between gap-6">
+        <div class="max-w-xl">
+            <h2 class="text-xl sm:text-2xl font-bold text-gray-100 mb-2 leading-snug">Открыта к предложениям по работе и интересным задачам на Angular / TypeScript</h2>
+            <p class="text-sm sm:text-base text-gray-300">Быстрее всего отвечаю в Telegram — напишите, чтобы обсудить проект или вакансию.</p>
         </div>
+
+      <div class="flex flex-wrap items-center gap-3 shrink-0">
+        <a :href="telegramUrl" target="_blank" rel="noopener noreferrer" class="inline-flex 
+                                                                                items-center 
+                                                                                gap-2 px-6 
+                                                                                py-3.5 
+                                                                                text-sm 
+                                                                                sm:text-base 
+                                                                                font-semibold 
+                                                                                text-gray-100 
+                                                                                bg-fuchsia-600 
+                                                                                hover:bg-fuchsia-500 
+                                                                                rounded-xl 
+                                                                                shadow-lg 
+                                                                                transition-all 
+                                                                                duration-200 
+                                                                                hover:-translate-y-0.5">
+          <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24" aria-hidden="true">
+            <path
+              d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"
+            />
+          </svg>
+          <span>Написать в Telegram</span>
+        </a>
+
+        <a :href="resumePdfUrl"
+          download="Rezeda_Dinieva_Frontend_CV.pdf"
+          class="inline-flex items-center gap-2 px-5 py-3.5 text-sm sm:text-base font-medium text-gray-100 bg-special hover:bg-special1 border border-indigo-400/30 rounded-xl transition-colors"
+        >
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 4v12m0 0l-4-4m4 4l4-4M4 20h16" />
+          </svg>
+          <span>Скачать резюме (PDF)</span>
+        </a>
       </div>
     </div>
-    <div class="form-wrapper" ref="rootForm">
-      <contact-component v-intersection-observer="onIntersectionObserver3" />
-    </div>
-  </div>
+  </section>
 </template>
-
-
-
 <style scoped>
-.items-wrap:before,
-.items-wrap:after {
-  content: "";
-  height: 100%;
-  top: 0;
-  width: 5%;
-  position: absolute;
-  z-index: 1;
-  pointer-events: none;
-}
-.items-wrap:before {
-  left: 0;
-  background: linear-gradient(
-    90deg,
-    rgba(240, 171, 252, 0.5) 0%,
-    rgba(255, 255, 255, 0) 100%
-  );
-}
-.items-wrap:after {
-  right: 0;
-  background: linear-gradient(
-    90deg,
-    rgba(255, 255, 255, 0) 0%,
-    rgba(240, 171, 252, 0.5) 100%
-  );
+.about-page {
+  padding-top: 40px;
+  padding-bottom: 48px;
 }
 
-.observe-left,
-.observe-right {
-  width: 100%;
-  transition: transform 0.5s ease-out;
-}
-.observe-left {
-  transform-origin: left;
-  transform: translateX(-100vw);
-}
-.observe-right {
-  transform-origin: right;
-  transform: translateX(100vw);
+.about-intro {
+  margin-bottom: 48px;
 }
 
-.observe-right.animate,
-.observe-left.animate {
-  transform: translateX(0);
+.about-directions {
+  margin-bottom: 56px;
 }
 
-.form-wrapper {
-  transform: scale(0.25);
-  transition: transform 1s ease-out;
-}
-.form-wrapper.animate-form {
-  transform: scale(1);
+.about-skills {
+  //margin-bottom: 56px;
 }
 
-.certificate-item.square {
-  animation-name: wipe-enter;
-  animation-duration: 1s;
-  animation-iteration-count: forwards;
+.skill-row {
+  padding-bottom: 28px;
 }
 
-@keyframes wipe-enter {
-  0% {
-    transform: scale(0, 0.025);
-  }
-  50% {
-    transform: scale(1, 0.025);
-  }
+.skill-row:last-child {
+  border-bottom: none;
 }
 </style>

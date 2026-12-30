@@ -39,10 +39,6 @@ export const useSkillsIconsStore = defineStore('skills', () => {
             icon: '/portfolio-website/assets/skills/angular-leg.png',
         },
         {
-            title: 'Vite',
-            icon: '/portfolio-website/assets/skills/vite.svg',
-        },
-        {
             title: 'Pinia',
             icon: '/portfolio-website/assets/skills/pinia.svg',
         },
@@ -59,8 +55,24 @@ export const useSkillsIconsStore = defineStore('skills', () => {
             icon: '/portfolio-website/assets/skills/node-js.svg',
         },
         {
-            title: 'NPM',
-            icon: '/portfolio-website/assets/skills/npm.svg',
+            title: 'RxJS',
+            icon: '/portfolio-website/assets/skills/rx-js.svg',
+        },
+        {
+            title: 'Nx',
+            icon: '/portfolio-website/assets/skills/nx.svg',
+        },
+        {
+            title: 'Transloco',
+            icon: '/portfolio-website/assets/skills/transloco.png',
+        },
+        {
+            title: 'Figma',
+            icon: '/portfolio-website/assets/skills/figma.svg',
+        },
+        {
+            title: 'Firebase',
+            icon: '/portfolio-website/assets/skills/firebase.svg',
         },
     ];
 
